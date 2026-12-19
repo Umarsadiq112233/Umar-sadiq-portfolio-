@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowRight, Apple } from "lucide-react";
 import { profile } from "@/lib-data/data";
 import Phone3DLoader from "./Phone3DLoader";
@@ -56,7 +56,7 @@ export default function Hero() {
           <span className="sr-only"> {profile.name} - {profile.title}</span>
         </h1>
 
-        <motion.div
+        <m.div
           initial={reduce ? false : { opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.9, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -65,13 +65,13 @@ export default function Hero() {
           <p className="glass glass-flat inline-block rounded-full px-5 py-2 text-lg font-semibold text-[#2a2e35] sm:text-xl">
             <span className="text-shine">{profile.title}</span>
           </p>
-        </motion.div>
+        </m.div>
 
-        <motion.p {...fade(1.0)} className="mt-5 flex items-center justify-center gap-2 text-lg font-medium text-[#565d69] xl:justify-start" style={{ perspective: 600 }}>
+        <m.p {...fade(1.0)} className="mt-5 flex items-center justify-center gap-2 text-lg font-medium text-[#565d69] xl:justify-start" style={{ perspective: 600 }}>
           <span>I build</span>
           <span className="relative inline-block h-8 w-[5.4rem] text-left">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.span
+              <m.span
                 key={rotating[idx]}
                 initial={reduce ? false : { rotateX: -90, opacity: 0 }}
                 animate={{ rotateX: 0, opacity: 1 }}
@@ -80,29 +80,29 @@ export default function Hero() {
                 className="heading-gloss absolute inset-0 font-bold"
               >
                 {rotating[idx]}
-              </motion.span>
+              </m.span>
             </AnimatePresence>
           </span>
           <span>apps</span>
-        </motion.p>
+        </m.p>
 
-        <motion.p {...fade(1.1)} className="mx-auto mt-6 max-w-xl text-base lg:text-lg leading-relaxed text-[#565d69] xl:mx-0">
+        <m.p {...fade(1.1)} className="mx-auto mt-6 max-w-xl text-base lg:text-lg leading-relaxed text-[#565d69] xl:mx-0">
           {profile.bio1}
-        </motion.p>
+        </m.p>
 
-        <motion.div {...fade(1.3)} className="mt-8 flex flex-wrap justify-center gap-3 xl:justify-start">
+        <m.div {...fade(1.3)} className="mt-8 flex flex-wrap justify-center gap-3 xl:justify-start">
           <a href="#contact" className="btn btn-strong glass glass-hover">Hire Me <ArrowRight className="h-4 w-4" /></a>
           <a href="#projects" className="btn glass glass-hover">View Projects</a>
-        </motion.div>
+        </m.div>
 
-        <motion.div {...fade(1.45)} className="mt-6 flex justify-center xl:justify-start"><SocialLinks /></motion.div>
+        <m.div {...fade(1.45)} className="mt-6 flex justify-center xl:justify-start"><SocialLinks /></m.div>
       </div>
 
-      <motion.div {...fade(0.5)} className="order-last xl:order-none">
+      <m.div {...fade(0.5)} className="order-last xl:order-none">
         <Phone3DLoader />
-      </motion.div>
+      </m.div>
 
-      <motion.div {...fade(0.7)} className="relative mx-auto w-full max-w-[340px]">
+      <m.div {...fade(0.7)} className="relative mx-auto w-full max-w-[340px]">
         <div className="anim-float-slow relative mx-auto aspect-square w-[240px] sm:w-[280px]">
           <div className="anim-spin absolute -inset-3 rounded-full bg-[conic-gradient(from_0deg,rgba(255,255,255,0.1),rgba(255,255,255,1),rgba(160,170,185,0.5),rgba(255,255,255,0.1))]" />
           <div className="glass glass-flat absolute -inset-1 rounded-full" />
@@ -127,7 +127,7 @@ export default function Hero() {
             </span>
           </div>
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

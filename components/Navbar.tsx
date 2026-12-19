@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { navLinks, profile } from "@/lib-data/data";
 
 export default function Navbar() {
@@ -42,7 +42,7 @@ export default function Navbar() {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-4">
-      <motion.nav
+      <m.nav
         aria-label="Main"
         animate={reduce ? undefined : { scale: scrolled ? 0.94 : 1, y: hidden && !open ? -110 : 0 }}
         transition={{ type: "spring", stiffness: 260, damping: 28 }}
@@ -58,7 +58,7 @@ export default function Navbar() {
             <li key={l.id}>
               <a href={`#${l.id}`} className="relative block rounded-full px-3.5 py-2 text-sm font-medium text-[#3b4048]">
                 {active === l.id && (
-                  <motion.span
+                  <m.span
                     layoutId="nav-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     className="glass glass-flat absolute inset-0 rounded-full"
@@ -76,7 +76,7 @@ export default function Navbar() {
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </motion.nav>
+      </m.nav>
       {open && (
         <ul className="glass glass-flat pointer-events-auto absolute left-3 right-3 top-[4.6rem] rounded-3xl p-2 lg:hidden">
           {navLinks.map((l) => (

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Background from "@/components/Background";
 import SmoothScroll from "@/components/SmoothScroll";
+import MotionProvider from "@/components/MotionProvider";
 import WhatsAppFab from "@/components/WhatsAppFab";
 
 const SITE_URL = "https://portfolio-fc84f.web.app";
@@ -52,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
         <Background />
         <SmoothScroll />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <WhatsAppFab />
       </body>
     </html>

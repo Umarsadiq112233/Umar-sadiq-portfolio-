@@ -20,9 +20,9 @@ const p3 = "M0 170 C 300 90 420 250 720 170 S 1140 90 1440 170 C 1740 90 1860 25
 export default function Background() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
-      <div className="drift absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-white/80 blur-3xl" />
-      <div className="drift absolute -right-32 top-1/3 h-[30rem] w-[30rem] rounded-full bg-slate-300/50 blur-3xl [animation-delay:-8s]" />
-      <div className="drift absolute bottom-0 left-1/4 h-[28rem] w-[28rem] rounded-full bg-white/70 blur-3xl [animation-delay:-14s]" />
+      <div className="drift absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.8)_0%,rgba(255,255,255,0.35)_45%,transparent_70%)]" />
+      <div className="drift absolute -right-32 top-1/3 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(203,213,225,0.5)_0%,rgba(203,213,225,0.2)_45%,transparent_70%)] [animation-delay:-8s]" />
+      <div className="drift absolute bottom-0 left-1/4 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.7)_0%,rgba(255,255,255,0.3)_45%,transparent_70%)] [animation-delay:-14s]" />
       {wave(p1, "#b9c0cb", "wave-a", "52%", 360, 0.55)}
       {wave(p2, "#aab2be", "wave-b", "64%", 320, 0.5)}
       {wave(p3, "#c8ced8", "wave-c", "76%", 300, 0.55)}

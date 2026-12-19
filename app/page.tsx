@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import LazyHydrate from "@/components/LazyHydrate";
 
 // Below-the-fold sections are split into separate chunks and loaded lazily.
 const Stats = dynamic(() => import("@/components/Stats"));
@@ -20,17 +21,17 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Stats />
-        <LogoShowcase />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Services />
-        <Principles />
-        <Contact />
+        <LazyHydrate><Stats /></LazyHydrate>
+        <LazyHydrate><LogoShowcase /></LazyHydrate>
+        <LazyHydrate><About /></LazyHydrate>
+        <LazyHydrate><Skills /></LazyHydrate>
+        <LazyHydrate><Projects /></LazyHydrate>
+        <LazyHydrate><Experience /></LazyHydrate>
+        <LazyHydrate><Services /></LazyHydrate>
+        <LazyHydrate><Principles /></LazyHydrate>
+        <LazyHydrate><Contact /></LazyHydrate>
       </main>
-      <Footer />
+      <LazyHydrate><Footer /></LazyHydrate>
     </>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { m, useScroll, useSpring } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { profile } from "@/lib-data/data";
 import SocialLinks from "./SocialLinks";
@@ -21,7 +21,7 @@ export default function Footer() {
           >
             <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90" aria-hidden>
               <circle cx="24" cy="24" r="21" fill="none" stroke="#d6dbe3" strokeWidth="3" />
-              <motion.circle cx="24" cy="24" r="21" fill="none" stroke="#565d69" strokeWidth="3" strokeLinecap="round" style={{ pathLength: progress }} />
+              <m.circle cx="24" cy="24" r="21" fill="none" stroke="#565d69" strokeWidth="3" strokeLinecap="round" style={{ pathLength: progress }} />
             </svg>
             <ArrowUp className="relative h-5 w-5" />
           </button>

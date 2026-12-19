@@ -14,7 +14,8 @@ export default function SmoothScroll() {
     let lenis: Lenis | null = null;
     let tick: ((t: number) => void) | null = null;
 
-    if (!reduce) {
+    // Touch devices already have native momentum scrolling; Lenis would only add main-thread work.
+    if (!reduce && fine) {
       lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -80 } });
       lenis.on("scroll", ScrollTrigger.update);
       tick = (t) => lenis!.raf(t * 1000);

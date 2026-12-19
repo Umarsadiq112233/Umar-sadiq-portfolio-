@@ -1,7 +1,7 @@
 "use client";
 import { useState, type FormEvent } from "react";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { profile, emailJs } from "@/lib-data/data";
 import Reveal from "./Reveal";
 import SocialLinks from "./SocialLinks";
@@ -76,7 +76,7 @@ export default function Contact() {
           <form onSubmit={onSubmit} className="glass relative space-y-4 rounded-[2rem] p-8" noValidate>
             <AnimatePresence>
               {status === "ok" && (
-                <motion.div
+                <m.div
                   key="ok"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -85,13 +85,13 @@ export default function Contact() {
                 >
                   <div className="text-center">
                     <svg viewBox="0 0 52 52" className="mx-auto h-20 w-20" aria-hidden>
-                      <motion.circle cx="26" cy="26" r="23" fill="none" stroke="#565d69" strokeWidth="3" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }} />
-                      <motion.path d="M15 27 l8 8 l15 -16" fill="none" stroke="#2a2e35" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, delay: 0.5 }} />
+                      <m.circle cx="26" cy="26" r="23" fill="none" stroke="#565d69" strokeWidth="3" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }} />
+                      <m.path d="M15 27 l8 8 l15 -16" fill="none" stroke="#2a2e35" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, delay: 0.5 }} />
                     </svg>
                     <p className="mt-3 text-lg font-bold">Message sent successfully!</p>
                     <button type="button" onClick={() => setStatus("idle")} className="btn glass glass-hover mt-4 !py-2 text-sm">Send another</button>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
             <label className="sr-only" htmlFor="name">Name</label>

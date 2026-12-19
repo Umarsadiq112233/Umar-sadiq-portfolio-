@@ -1,11 +1,10 @@
 "use client";
-import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import { useReducedMotion } from "framer-motion";
 import Phone3D from "./Phone3D";
-import { webglAvailable } from "./three-utils";
+import { webglAvailable } from "./webgl";
 
-const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
+type SceneProps = { onFail: () => void; onReady: () => void };
 
 // CSS phone renders first (fast LCP). The real WebGL scene swaps in when idle,
 // and we fall back to the CSS phone if WebGL is missing, slow or its context is lost.
@@ -13,13 +12,29 @@ export default function Phone3DLoader() {
   const reduce = useReducedMotion();
   const [mode, setMode] = useState<"css" | "3d">("css");
   const [ready, setReady] = useState(false);
+  const [HeroScene, setScene] = useState<ComponentType<SceneProps> | null>(null);
 
   useEffect(() => {
-    if (reduce || !webglAvailable()) return;
-    let t = 0;
-    const go = () => { t = window.setTimeout(() => setMode("3d"), 300); };
-    if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
-    return () => { clearTimeout(t); window.removeEventListener("load", go); };
+    // Mobile / touch / small screens keep the lightweight CSS phone (no WebGL, no three.js download).
+    const desktop = window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches;
+    if (reduce || !desktop || !webglAvailable()) return;
+    let started = false;
+    let timer = 0;
+    const start = () => {
+      if (started) return;
+      started = true;
+      cleanup();
+      const run = () => { setMode("3d"); import("./HeroScene").then((m) => setScene(() => m.default)).catch(() => setMode("css")); };
+      if ("requestIdleCallback" in window) window.requestIdleCallback(run, { timeout: 1500 }); else run();
+    };
+    const events = ["pointerdown", "pointermove", "keydown", "wheel", "touchstart"] as const;
+    const cleanup = () => { clearTimeout(timer); events.forEach((e) => window.removeEventListener(e, start)); };
+    const arm = () => {
+      events.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
+      timer = window.setTimeout(start, 6000);
+    };
+    if (document.readyState === "complete") arm(); else window.addEventListener("load", arm, { once: true });
+    return () => { cleanup(); window.removeEventListener("load", arm); };
   }, [reduce]);
 
   return (
@@ -30,7 +45,7 @@ export default function Phone3DLoader() {
           {mode === "3d" && <span className="glass glass-flat chip anim-float absolute bottom-2">Loading 3D…</span>}
         </div>
       )}
-      {mode === "css" ? null : (
+      {mode === "css" || !HeroScene ? null : (
         <div className="absolute inset-0 cursor-grab touch-pan-y active:cursor-grabbing">
           <HeroScene onFail={() => setMode("css")} onReady={() => setReady(true)} />
         </div>

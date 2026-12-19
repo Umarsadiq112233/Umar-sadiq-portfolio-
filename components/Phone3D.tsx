@@ -1,5 +1,5 @@
 "use client";
-import { motion, useReducedMotion, useSpring } from "framer-motion";
+import { m, useReducedMotion, useSpring } from "framer-motion";
 import { Dumbbell, Flame, Database, Code2, Smartphone, Zap, Activity, Timer, User } from "lucide-react";
 import { useEffect } from "react";
 
@@ -33,7 +33,7 @@ export default function Phone3D() {
   return (
     <div className="relative mx-auto h-[440px] w-[280px] sm:h-[500px] sm:w-[310px]" style={{ perspective: 1300 }} aria-hidden>
       <div className="anim-glow absolute left-1/2 top-1/2 h-[120%] w-[140%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.95),rgba(200,208,220,0.35)_50%,transparent_70%)]" />
-      <motion.div className="absolute inset-0" style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}>
+      <m.div className="absolute inset-0" style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}>
         <div className="anim-sway absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
           {/* body thickness */}
           {SLABS.map((z) => (
@@ -93,7 +93,7 @@ export default function Phone3D() {
             </div>
           ))}
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

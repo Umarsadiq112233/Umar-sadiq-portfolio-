@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, m, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import type { PointerEvent } from "react";
 import { ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
 import { projects, INITIAL_PROJECTS, type Project } from "@/lib-data/data";
@@ -34,19 +34,19 @@ function Card({ p }: { p: Project }) {
   const leave = () => { nx.set(0.5); ny.set(0.5); px.set(-300); py.set(-300); };
 
   const body = (
-    <motion.div
+    <m.div
       onPointerMove={move}
       onPointerLeave={leave}
       style={{ rotateX, rotateY, transformPerspective: 1000 }}
       className="glass glass-hover flex h-full flex-col rounded-[2rem] p-3 will-change-transform"
     >
-      <motion.span
+      <m.span
         aria-hidden
         className="pointer-events-none absolute left-0 top-0 z-[2] h-[280px] w-[280px] rounded-full"
         style={{ x: glowX, y: glowY, background: "radial-gradient(circle, rgba(255,255,255,0.85), rgba(255,255,255,0.3) 45%, transparent 70%)" }}
       />
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-white to-slate-300">
-        <motion.div className="absolute -inset-3" style={{ x: imgX, y: imgY }}>
+        <m.div className="absolute -inset-3" style={{ x: imgX, y: imgY }}>
           <Image
             src={p.image}
             alt={`${p.title} app preview`}
@@ -55,7 +55,7 @@ function Card({ p }: { p: Project }) {
             className="object-cover object-top"
             loading="lazy"
           />
-        </motion.div>
+        </m.div>
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(130deg,rgba(255,255,255,0.35),transparent_45%)]" />
       </div>
       <div className="flex flex-1 flex-col p-3 pt-4">
@@ -68,7 +68,7 @@ function Card({ p }: { p: Project }) {
           {p.tags.map((t) => <span key={t} className="glass glass-flat chip !px-3 !py-1 text-xs">{t}</span>)}
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
   return p.link ? (
     <a href={p.link} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} on GitHub`} className="block h-full rounded-[2rem]">{body}</a>
@@ -98,7 +98,7 @@ export default function Projects() {
         {open && (
           <div id="more-projects" className={`${grid} mt-6`}>
             {rest.map((p, i) => (
-              <motion.div
+              <m.div
                 key={p.title}
                 className="h-full"
                 initial={reduce ? false : { opacity: 0, y: 40, scale: 0.97 }}
@@ -107,7 +107,7 @@ export default function Projects() {
                 transition={{ duration: 0.55, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Card p={p} />
-              </motion.div>
+              </m.div>
             ))}
           </div>
         )}

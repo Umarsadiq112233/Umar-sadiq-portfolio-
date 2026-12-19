@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { m, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { experience } from "@/lib-data/data";
 import SectionHeading from "./SectionHeading";
 import Tilt from "./Tilt";
@@ -16,7 +16,7 @@ export default function Experience() {
       <SectionHeading eyebrow="Experience" title="Where I've worked" />
       <div ref={ref} className="relative mx-auto max-w-6xl">
         <span className="absolute bottom-0 left-4 top-0 w-[3px] rounded bg-white/70 md:left-1/2 md:-translate-x-1/2" aria-hidden />
-        <motion.span
+        <m.span
           className="absolute bottom-0 left-4 top-0 w-[3px] origin-top rounded bg-gradient-to-b from-[#9aa2af] to-[#565d69] md:left-1/2 md:-translate-x-1/2"
           style={{ scaleY: reduce ? 1 : scaleY }}
           aria-hidden
@@ -27,7 +27,7 @@ export default function Experience() {
             return (
               <div key={e.title + e.company} className="relative pl-12 md:grid md:grid-cols-2 md:pl-0">
                 <span className="glass glass-flat absolute left-4 top-8 h-6 w-6 -translate-x-1/2 rounded-full md:left-1/2" aria-hidden />
-                <motion.div
+                <m.div
                   className={left ? "md:pr-14" : "md:col-start-2 md:pl-14"}
                   initial={reduce ? false : { opacity: 0, x: left ? -70 : 70 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -41,7 +41,7 @@ export default function Experience() {
                       <p className="mt-1 font-medium text-[#3b4048]">{e.company}</p>
                     </div>
                   </Tilt>
-                </motion.div>
+                </m.div>
               </div>
             );
           })}

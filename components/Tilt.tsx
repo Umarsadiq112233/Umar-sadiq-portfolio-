@@ -1,5 +1,5 @@
 "use client";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import type { ReactNode, PointerEvent } from "react";
 
 export default function Tilt({ children, className = "", max = 8 }: { children: ReactNode; className?: string; max?: number }) {
@@ -20,13 +20,13 @@ export default function Tilt({ children, className = "", max = 8 }: { children: 
   const leave = () => { x.set(0); y.set(0); };
 
   return (
-    <motion.div
+    <m.div
       onPointerMove={move}
       onPointerLeave={leave}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
       className={`will-change-transform ${className}`}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

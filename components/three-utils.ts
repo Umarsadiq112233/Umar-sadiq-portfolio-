@@ -46,13 +46,6 @@ export function screenTexture() {
   return t;
 }
 
-export function webglAvailable() {
-  try {
-    const c = document.createElement("canvas");
-    return !!(window.WebGL2RenderingContext && c.getContext("webgl2")) || !!(window.WebGLRenderingContext && c.getContext("webgl"));
-  } catch { return false; }
-}
-
 import { brands } from "@/lib-data/brands";
 
 // Texture with the official brand logo (drawn from its SVG path, brand color) and the name below.
