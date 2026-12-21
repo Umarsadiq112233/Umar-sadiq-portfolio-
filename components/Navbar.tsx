@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { m, useReducedMotion } from "framer-motion";
 import { navLinks, profile } from "@/lib-data/data";
 
@@ -41,15 +41,18 @@ export default function Navbar() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-4">
+    <div className="pointer-events-none nav-wrap fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-4 lg:px-[3vw]">
       <m.nav
         aria-label="Main"
         animate={reduce ? undefined : { scale: scrolled ? 0.94 : 1, y: hidden && !open ? -110 : 0 }}
         transition={{ type: "spring", stiffness: 260, damping: 28 }}
-        className="glass glass-flat pointer-events-auto flex w-full items-center justify-between gap-3 rounded-full py-2 pl-2.5 pr-2.5 will-change-transform"
+        className="nav-bar frost pointer-events-auto flex w-full items-center justify-between gap-3 rounded-full py-2 pl-2.5 pr-2.5 will-change-transform"
       >
         <a href="#home" className="flex items-center gap-2.5 rounded-full pr-2">
-          <span className="glass glass-flat grid h-10 w-10 place-items-center rounded-full text-sm font-extrabold tracking-tight">US</span>
+          <span className="nav-mark frost grid h-10 w-10 place-items-center rounded-full p-[3px]">
+            <img src={profile.photo} alt={profile.name} width={80} height={80} decoding="async" className="h-full w-full rounded-full object-cover" />
+          </span>
+          <span className="hidden h-7 w-px bg-[#B7BFCC] sm:block" aria-hidden />
           <span className="hidden text-sm font-semibold sm:inline">{profile.name}</span>
         </a>
 
@@ -61,7 +64,7 @@ export default function Navbar() {
                   <m.span
                     layoutId="nav-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="glass glass-flat absolute inset-0 rounded-full"
+                    className="nav-pill frost !absolute inset-0 rounded-full"
                   />
                 )}
                 <span className="relative">{l.label}</span>
@@ -71,14 +74,14 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <a href="#contact" className="btn btn-strong glass glass-hover !py-2 text-sm">Hire Me</a>
-          <button type="button" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="glass glass-flat grid h-10 w-10 place-items-center rounded-full lg:hidden">
+          <a href="#contact" className="btn frost !py-2 text-sm">Hire Me <ArrowRight className="hidden h-4 w-4 sm:block" aria-hidden /></a>
+          <button type="button" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="frost grid h-10 w-10 place-items-center rounded-full lg:hidden">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </m.nav>
       {open && (
-        <ul className="glass glass-flat pointer-events-auto absolute left-3 right-3 top-[4.6rem] rounded-3xl p-2 lg:hidden">
+        <ul className="nav-menu frost pointer-events-auto !absolute left-3 right-3 top-[4.6rem] rounded-3xl p-2 lg:hidden">
           {navLinks.map((l) => (
             <li key={l.id}>
               <a href={`#${l.id}`} onClick={() => setOpen(false)} className="block rounded-full px-4 py-3 text-sm font-medium">{l.label}</a>

@@ -53,3 +53,6 @@ out/
 AGENTS.md
 marketing/
 .firebase/
+
+# Promo video renders (large, kept out of git)
+promo-video/

@@ -84,7 +84,7 @@ export default function Projects() {
   const rest = projects.slice(INITIAL_PROJECTS);
 
   return (
-    <section id="projects" className="w-full px-[clamp(1rem,4vw,4rem)] py-24">
+    <section id="projects" className="w-full px-[clamp(1rem,4vw,4rem)] pt-16 pb-4 md:pt-20">
       <SectionHeading eyebrow="Projects" title="Selected work" />
       <div className={grid}>
         {first.map((p, i) => (

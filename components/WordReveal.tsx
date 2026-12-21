@@ -13,11 +13,11 @@ export default function WordReveal({ text, as: Tag = "h2", className = "" }: { t
     gsap.registerPlugin(ScrollTrigger);
     const words = el.querySelectorAll<HTMLElement>("[data-w]");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.set(words, { yPercent: 0, opacity: 1 });
+      gsap.set(words, { y: 0, yPercent: 0, opacity: 1 });
       return;
     }
-    const tween = gsap.to(words, {
-      yPercent: 0, opacity: 1, duration: 0.9, ease: "power4.out", stagger: 0.12,
+    const tween = gsap.fromTo(words, { y: 0, yPercent: 110, opacity: 0 }, {
+      y: 0, yPercent: 0, opacity: 1, duration: 0.9, ease: "power4.out", stagger: 0.12,
       scrollTrigger: { trigger: el, start: "top 88%", once: true },
     });
     return () => { tween.scrollTrigger?.kill(); tween.kill(); };

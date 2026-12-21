@@ -11,10 +11,10 @@ export const profile = {
   phone: "+923348934034",
   location: "Islamabad, Pakistan",
   github: "https://github.com/Umarsadiq112233",
-  linkedin: "https://www.linkedin.com/in/umar-sadiq-2801b9447",
+  linkedin: "https://www.linkedin.com/in/umar-sadiq-flutter-developer",
   whatsapp: "https://wa.me/923348934034",
   whatsappDisplay: "+92 334 8934034",
-  photo: "/umar.webp",
+  photo: "/umar-sadiq.webp",
   publishedApp: "Bull Fitness",
 };
 

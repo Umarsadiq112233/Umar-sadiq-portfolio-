@@ -8,7 +8,7 @@ import SocialLinks from "./SocialLinks";
 import BrandIcon from "./BrandIcon";
 import SectionHeading from "./SectionHeading";
 
-const field = "glass glass-flat w-full rounded-3xl px-5 py-3.5 text-[#2a2e35] placeholder:text-[#8a919c] outline-none transition-shadow duration-300 focus:shadow-[0_0_0_3px_rgba(255,255,255,0.95),0_0_32px_rgba(255,255,255,0.95)]";
+const field = "field frost w-full rounded-2xl px-5 py-3.5 text-[#2a2e35] placeholder:text-[#8a919c] outline-none transition-shadow duration-300 focus:shadow-[0_0_0_3px_rgba(255,255,255,0.95),0_0_32px_rgba(255,255,255,0.95)]";
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
@@ -51,17 +51,17 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="w-full px-[clamp(1rem,4vw,4rem)] py-24">
+    <section id="contact" className="section-wrap pb-16">
       <SectionHeading eyebrow="Contact" title="Get in touch" />
-      <div className="grid gap-6 md:grid-cols-2">
-        <Reveal>
-          <div className="glass rounded-[2rem] p-8">
+      <Reveal>
+      <div className="panel frost grid md:grid-cols-2">
+          <div className="p-7 md:p-10">
             <h3 className="text-2xl font-bold">Let&apos;s talk about your project</h3>
             <p className="mt-3 text-[#565d69]">I&apos;m always open to discussing new projects, creative ideas or opportunities to be part of your visions.</p>
             <ul className="mt-6 space-y-3">
               {info.map(({ I, l, v, h }) => (
                 <li key={l} className="flex items-center gap-4">
-                  <span className="glass glass-flat grid h-12 w-12 shrink-0 place-items-center rounded-full">{I ? <I className="h-5 w-5" /> : <BrandIcon name="WhatsApp" className="h-5 w-5" />}</span>
+                  <span className="icon-dot frost">{I ? <I className="h-5 w-5" /> : <BrandIcon name="WhatsApp" className="h-5 w-5" />}</span>
                   <span className="min-w-0">
                     <span className="block text-xs text-[#565d69]">{l}</span>
                     {h ? <a href={h} {...(h.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="block truncate font-semibold">{v}</a> : <span className="block font-semibold">{v}</span>}
@@ -71,9 +71,7 @@ export default function Contact() {
             </ul>
             <SocialLinks className="mt-6" />
           </div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <form onSubmit={onSubmit} className="glass relative space-y-4 rounded-[2rem] p-8" noValidate>
+          <form onSubmit={onSubmit} className="panel-side relative space-y-4 p-7 md:p-10" noValidate>
             <AnimatePresence>
               {status === "ok" && (
                 <m.div
@@ -81,7 +79,7 @@ export default function Contact() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  className="absolute inset-0 z-10 grid place-items-center rounded-[2rem] bg-white/70 backdrop-blur-md"
+                  className="absolute inset-0 z-10 grid place-items-center rounded-[32px] bg-white/70 backdrop-blur-md"
                 >
                   <div className="text-center">
                     <svg viewBox="0 0 52 52" className="mx-auto h-20 w-20" aria-hidden>
@@ -100,15 +98,15 @@ export default function Contact() {
             <input id="email" name="email" type="email" placeholder="Enter your email" className={field} autoComplete="email" />
             <label className="sr-only" htmlFor="message">Message</label>
             <textarea id="message" name="message" rows={5} placeholder="Enter your message" className={field} />
-            <button type="submit" disabled={status === "sending"} className="btn btn-strong glass glass-hover w-full justify-center disabled:opacity-60">
+            <button type="submit" disabled={status === "sending"} className="btn frost w-full justify-center !rounded-full disabled:opacity-60">
               <Send className="h-4 w-4" /> {status === "sending" ? "Sending..." : "Send Message"}
             </button>
             <p role="status" className="min-h-5 text-center text-sm text-[#3b4048]">
                             {status === "error" && `Error: ${error}`}
             </p>
           </form>
-        </Reveal>
       </div>
+      </Reveal>
     </section>
   );
 }

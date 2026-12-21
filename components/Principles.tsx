@@ -1,19 +1,21 @@
 import { principles } from "@/lib-data/data";
-import Marquee from "./Marquee";
+import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
 export default function Principles() {
   return (
-    <section id="principles" className="w-full py-24">
+    <section id="principles" className="section-wrap">
       <SectionHeading eyebrow="Principles" title="How I work" />
-      <Marquee label="Working principles" duration={55}>
-        {principles.map((p, i) => (
-          <figure key={p} className="glass glass-hover m-0 flex w-[min(80vw,24rem)] flex-col justify-between rounded-[2rem] p-7">
-            <span className="glass glass-flat mb-5 grid h-10 w-10 place-items-center rounded-full text-sm font-bold">{i + 1}</span>
-            <blockquote className="m-0 text-xl font-semibold leading-snug">{p}</blockquote>
-          </figure>
-        ))}
-      </Marquee>
+      <Reveal>
+        <ol className="panel frost grid gap-3 p-4 sm:grid-cols-2 md:p-6 lg:grid-cols-3">
+          {principles.map((p, i) => (
+            <li key={p} className="tile frost flex items-center gap-4 p-5">
+              <span className="icon-dot frost shrink-0 text-sm font-bold text-[#20232a]">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-lg font-semibold leading-snug text-[#20232a]">{p}</span>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
     </section>
   );
 }
